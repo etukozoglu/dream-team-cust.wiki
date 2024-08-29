@@ -28,7 +28,7 @@ Le projet Dream Team permet de mettre en contact des développeurs et des projet
 | lastname | Texte | 200 | Oui | Brown |
 | email | Texte | 200 | Oui | alice.brown@jolimail.io |
 | job | Texte | 41 | Non | chapter manager |
-| message | texte | 2000 | Oui | Bonjour, je souhaiterais plus d'information sur le concept Dream Team. J'ai potentiellement des équipes de développeurs à intégrer dans votre outils. Cordialement, Alice Brown (Chapter Manager) |
+| message | Texte | 2000 | Oui | Bonjour, je souhaiterais plus d'information sur le concept Dream Team. J'ai potentiellement des équipes de développeurs à intégrer dans votre outils. Cordialement, Alice Brown (Chapter Manager) |
 
 #### Entité : team size
 
