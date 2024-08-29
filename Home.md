@@ -29,14 +29,19 @@ Le projet Dream Team permet de mettre en contact des développeurs et des projet
 | email | Texte | 200 | Oui | alice.brown@jolimail.io |
 | company size | Texte | 2000 | oui | XXXX |
 | role | Texte | 41 | Non | XXXX |
-| number of developers| Texte | 200 | Oui | XXXX|
-| message | Décimal | 9,6 | Oui | 2.287592 |
+| message | texte | 2000 | Oui | Bonjour, je souhaiterais plus d'information sur le concept Dream Team. J'ai potentiellement des équipes de développeurs à intégrer dans votre outils. Cordialement, Alice Brown (Chapter Manager) |
 
-#### Entité : catégorie
+#### Entité : team size
 
 | Attribut | Type | Longueur/précision | Obligatoire | Exemples |
 | --- | --- | --- | --- | --- | 
-| **Nom** | Texte | 100| Oui | Restaurant, Cinéma, Bar |
+| number of developers| Texte | 50 | Oui | XXXX|
+
+#### Entité : company size
+
+| Attribut | Type | Longueur/précision | Obligatoire | Exemples |
+| --- | --- | --- | --- | --- | 
+| company size range| Texte | 50 | Oui | XXXX|
 
 ### Modèle Conceptuel des Données (MCD)
 ![mcd](https://github.com/user-attachments/assets/59b0960a-51cc-4604-9893-60904445e0b1)
