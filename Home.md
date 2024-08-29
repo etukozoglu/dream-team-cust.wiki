@@ -24,11 +24,13 @@ Le projet Dream Team permet de mettre en contact des développeurs et des projet
 
 | Attribut | Type | Longueur/précision | Obligatoire | Exemple |
 | --- | --- | --- | --- | --- | 
-| **Nom** | Texte | 200 | Oui | Bowling des dunes |
-| Description | Texte | 2000 | Non | Un super bowling en famille |
-| Image | Texte | 41 | Non | sdfsdf-sd-5654564-sg-5654sdg-s565.png |
-| **Latitude** | Décimal | 9,6 | Oui | 48.862725 |
-| **Longitude** | Décimal | 9,6 | Oui | 2.287592 |
+| firstname | Texte | 200 | Oui | Alice |
+| lastname | Texte | 200 | Oui | Brown |
+| email | Texte | 200 | Oui | alice.brown@jolimail.io |
+| company size | Texte | 2000 | oui | XXXX |
+| role | Texte | 41 | Non | XXXX |
+| number of developers| Texte | 200 | Oui | XXXX|
+| message | Décimal | 9,6 | Oui | 2.287592 |
 
 #### Entité : catégorie
 
@@ -40,7 +42,7 @@ Le projet Dream Team permet de mettre en contact des développeurs et des projet
 ![mcd](https://github.com/user-attachments/assets/377bbdf4-021e-40b5-b9eb-4a9ecc96e52c)
 
 ### Modèle Logique des Données Relationnel (MLD-R)
-![mld](https://github.com/user-attachments/assets/cae7c625-f47d-497a-a8d9-c65cd1cfa663)
+![mld](https://github.com/user-attachments/assets/d12b8b3f-e98a-4f1d-9a3f-a1349290b4f2)
 
 ### Modèle Physique des Données (MPD)
 ```sql
