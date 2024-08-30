@@ -4,9 +4,8 @@ The Dream Team project makes it possible to connect developers and business proj
 
 ## Main features
 
-- Create an account (Unregistered user)
-
-- Fill out a quote request form
+- Fill out a quote request form to send the client request
+- Form is available on French and English
 
 ## Actors (roles)
 
@@ -17,7 +16,6 @@ The Dream Team project makes it possible to connect developers and business proj
 
 - Persona: manager/HR
 
-- Benchmark, SWOT, MOSCOW
 
 - Project management
 
@@ -29,25 +27,30 @@ The Dream Team project makes it possible to connect developers and business proj
 
 #### Entity : consumer
 
-| Attribut | Type | Length/precision | Compulsory | Example |
+| Attribute | Type | Length/precision | Compulsory | Example |
 | --- | --- | --- | --- | --- | 
-| firstname | Texte | 200 | Oui | Alice |
-| lastname | Texte | 200 | Oui | Brown |
-| email | Texte | 200 | Oui | alice.brown@jolimail.io |
-| job | Texte | 41 | Non | chapter manager |
-| message | Texte | 2000 | Oui | Bonjour, je souhaiterais plus d'information sur le concept Dream Team. J'ai potentiellement des équipes de développeurs à intégrer dans votre outils. Cordialement, Alice Brown (Chapter Manager) |
+| request_number| INT| SERIAL | Yes | 1, 2, 3 |
+| firstname | varchar | 100 | Yes | Alice |
+| lastname | varchar| 100 | Yes | Brown |
+| email | varchar | 255 | Yes | alice.brown@jolimail.io |
+| role | varchar | 50 | Yes | chapter manager |
+| message | varchar | 2000 | Yes | Hello, I would like more information about the Dream Team concept. I potentially have developer teams to integrate into your tool. Best regards,  Alice Brown (Chapter Manager)
 
-#### Entity : team size
+ |
 
-| Attribut | Type | Length/precision | Compulsory | Example |
+#### Entity : Team Sizes
+
+| Attribute | Type | Length/precision | Compulsory | Example |
 | --- | --- | --- | --- | --- | 
-| number of developers| Texte | 50 | Oui | Less than 200|
+| team_size_id | INT | SERIAL | Yes | 1, 2, 3|
+| team_size_range | varchar | 50 | Yes | "Less than 200", "From 200 to 1000", "More than 1000"|
 
-#### Entity : company size
+#### Entity : Company Sizes
 
 | Attribut | Type | Length/precision | Example | Example |
 | --- | --- | --- | --- | --- | 
-| company size range| Texte | 50 | Oui | From 1000 to 10000|
+| company_size_id | INT | SERIAL | Yes | 1, 2, 3|
+| company_size_range| varchar | 50 | Yes | "Less than 1000", "From 1000 to 10000", "More than 10000" |
 
 ### Conceptual Data Model
 ![mcd](https://github.com/user-attachments/assets/59b0960a-51cc-4604-9893-60904445e0b1)
@@ -58,23 +61,8 @@ The Dream Team project makes it possible to connect developers and business proj
 
 ### Physical Data Model
 ```sql
-CREATE TABLE t_customers (
-    request_number INT GENERATED ALWAYS AS IDENTITY,
-    customer_firstname VARCHAR(200) NOT NULL,
-    customer_lastname VARCHAR(200) NOT NULL,
-    customer_email VARCHAR(255) NOT NULL,
-    customer_phone_number VARCHAR(25) NOT NULL,
-    customer_company_name VARCHAR(200) NOT NULL,
-    customer_role VARCHAR(50), 
-    customer_message VARCHAR(2000) NOT NULL,
-    team_size_id INT NOT NULL,
-    company_size_id INT NOT NULL,
-    CONSTRAINT t_customers_pkey PRIMARY KEY (request_number),
-    CONSTRAINT t_customers_t_team_sizes_fkey FOREIGN KEY (team_size_id) 
-		REFERENCES t_team_sizes(team_size_id),
-	CONSTRAINT t_customers_t_company_sizes_fkey FOREIGN KEY (company_size_id) 
-		REFERENCES t_company_sizes(company_size_id)
-);
+DROP TABLE IF EXISTS t_customers, t_company_sizes, t_team_sizes;
+
 
 CREATE TABLE t_company_sizes (
     company_size_id SERIAL,
@@ -87,6 +75,25 @@ CREATE TABLE t_team_sizes (
     team_size_range VARCHAR(50) NOT NULL,
     CONSTRAINT t_team_sizes_pkey PRIMARY KEY (team_size_id)
 );
+
+CREATE TABLE t_customers (
+    request_number INT GENERATED ALWAYS AS IDENTITY,
+    customer_firstname VARCHAR(200) NOT NULL,
+    customer_lastname VARCHAR(200) NOT NULL,
+    customer_email VARCHAR(255) NOT NULL,
+    customer_phone_number VARCHAR(25) NOT NULL,
+    customer_role VARCHAR(50), 
+    customer_company_name VARCHAR(200) NOT NULL,
+    customer_message VARCHAR(2000) NOT NULL,
+    team_size_id INT NOT NULL,
+    company_size_id INT NOT NULL,
+    CONSTRAINT t_customers_pkey PRIMARY KEY (request_number),
+    CONSTRAINT t_customers_t_team_sizes_fkey FOREIGN KEY (team_size_id) 
+		REFERENCES t_team_sizes(team_size_id),
+	CONSTRAINT t_customers_t_company_sizes_fkey FOREIGN KEY (company_size_id) 
+		REFERENCES t_company_sizes(company_size_id)
+);
+
 ```
 
 ## Implementation of the database
@@ -107,10 +114,8 @@ CREATE TABLE t_customers (
     team_size_id INT NOT NULL,
     company_size_id INT NOT NULL,
     CONSTRAINT t_customers_pkey PRIMARY KEY (request_number),
-    CONSTRAINT t_customers_t_team_sizes_fkey FOREIGN KEY (team_size_id) 
-		REFERENCES t_team_sizes(team_size_id),
-	CONSTRAINT t_customers_t_company_sizes_fkey FOREIGN KEY (company_size_id) 
-		REFERENCES t_company_sizes(company_size_id)
+    CONSTRAINT t_customers_t_team_sizes_fkey FOREIGN KEY (team_size_id) REFERENCES t_team_sizes(team_size_id),
+    CONSTRAINT t_customers_t_company_sizes_fkey FOREIGN KEY (company_size_id) REFERENCES t_company_sizes(company_size_id)
 );
 
 CREATE TABLE t_company_sizes (
