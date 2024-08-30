@@ -25,7 +25,7 @@ The Dream Team project makes it possible to connect developers and business proj
 
 ### Data Dictionary
 
-#### Entity : consumer
+#### Entity : Customer
 
 | Attribute | Type | Length/precision | Compulsory | Example |
 | --- | --- | --- | --- | --- | 
