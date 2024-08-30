@@ -32,7 +32,7 @@ The Dream Team project makes it possible to connect developers and business proj
 | firstname | varchar | 100 | Yes | Alice |
 | lastname | varchar| 100 | Yes | Brown |
 | email | varchar | 255 | Yes | alice.brown@jolimail.io |
-| role | varchar | 50 | Yes | chapter manager |
+| role | varchar | 50 | Yes | Chapter Manager |
 | message | varchar | 2000 | Yes | Hello, I would like more information about the Dream Team concept. I potentially have developer teams to integrate into your tool. Best regards,  Alice Brown (Chapter Manager)
 
 
