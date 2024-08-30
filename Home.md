@@ -29,7 +29,6 @@ The Dream Team project makes it possible to connect developers and business proj
 
 | Attribute | Type | Length/precision | Compulsory | Example |
 | --- | --- | --- | --- | --- | 
-| request_number| INT| SERIAL | Yes | 1, 2, 3 |
 | firstname | varchar | 100 | Yes | Alice |
 | lastname | varchar| 100 | Yes | Brown |
 | email | varchar | 255 | Yes | alice.brown@jolimail.io |
@@ -42,14 +41,12 @@ The Dream Team project makes it possible to connect developers and business proj
 
 | Attribute | Type | Length/precision | Compulsory | Example |
 | --- | --- | --- | --- | --- | 
-| team_size_id | INT | SERIAL | Yes | 1, 2, 3|
 | team_size_range | varchar | 50 | Yes | "Less than 200", "From 200 to 1000", "More than 1000"|
 
 #### Entity : Company Sizes
 
 | Attribut | Type | Length/precision | Example | Example |
 | --- | --- | --- | --- | --- | 
-| company_size_id | INT | SERIAL | Yes | 1, 2, 3|
 | company_size_range| varchar | 50 | Yes | "Less than 1000", "From 1000 to 10000", "More than 10000" |
 
 ### Conceptual Data Model
@@ -59,7 +56,9 @@ The Dream Team project makes it possible to connect developers and business proj
 ### Relational Data Logical Model
 ![mld](https://github.com/user-attachments/assets/d12b8b3f-e98a-4f1d-9a3f-a1349290b4f2)
 
-### Physical Data Model
+## Implementation of the database
+
+### Physical Data Model (DDL)
 ```sql
 DROP TABLE IF EXISTS t_customers, t_company_sizes, t_team_sizes;
 
@@ -96,40 +95,6 @@ CREATE TABLE t_customers (
 
 ```
 
-## Implementation of the database
-
-### Script DDL de mise en place de la base de données
-```sql
-DROP TABLE IF EXISTS t_customers, t_company_sizes, t_team_sizes;
-
-CREATE TABLE t_customers (
-    request_number INT GENERATED ALWAYS AS IDENTITY,
-    customer_firstname VARCHAR(200) NOT NULL,
-    customer_lastname VARCHAR(200) NOT NULL,
-    customer_email VARCHAR(255) NOT NULL,
-    customer_phone_number VARCHAR(25) NOT NULL,
-    customer_company_name VARCHAR(200) NOT NULL,
-    customer_role VARCHAR(50), 
-    customer_message VARCHAR(2000) NOT NULL,
-    team_size_id INT NOT NULL,
-    company_size_id INT NOT NULL,
-    CONSTRAINT t_customers_pkey PRIMARY KEY (request_number),
-    CONSTRAINT t_customers_t_team_sizes_fkey FOREIGN KEY (team_size_id) REFERENCES t_team_sizes(team_size_id),
-    CONSTRAINT t_customers_t_company_sizes_fkey FOREIGN KEY (company_size_id) REFERENCES t_company_sizes(company_size_id)
-);
-
-CREATE TABLE t_company_sizes (
-    company_size_id SERIAL,
-    company_size_range VARCHAR(50) NOT NULL,
-    CONSTRAINT t_company_sizes_pkey PRIMARY KEY (company_size_id)
-);
-
-CREATE TABLE t_team_sizes (
-    team_size_id SERIAL,
-    team_size_range VARCHAR(50) NOT NULL,
-    CONSTRAINT t_team_sizes_pkey PRIMARY KEY (team_size_id)
-);
-```
 
 ### Data Initialization DML Script
 ```sql
