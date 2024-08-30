@@ -1,28 +1,35 @@
-# Projet Dream Team
+# Dream Team Project
 
-Le projet Dream Team permet de mettre en contact des développeurs et des projets d'entreprises.
+The Dream Team project makes it possible to connect developers and business projects.
 
-## Principales fonctionnalités
-- Créer un compte (Utilisateur non enregistré)
-- Remplir un formulaire de demande de devis
+## Main features
 
-## Acteurs (rôles)
-- Utilisateur non enregistré : un manager/RH qui n'a pas encore créé de compte qui demande des renseignements/devis sur la possibilité de faire entrer une flotte de développeurs dans Dream Team 
+- Create an account (Unregistered user)
+
+- Fill out a quote request form
+
+## Actors (roles)
+
+- Unregistered user: a manager/HR who has not yet created an account who asks for information/quotes on the possibility of bringing a fleet of developers into Dream Team 
 
 
-## Divers
-- Persona : manager/RH
+## Various
+
+- Persona: manager/HR
+
 - Benchmark, SWOT, MOSCOW
-- Gestion de projet
-- A partir du moment où des fonctionnalités sont détaillées : maquettes, charte graphique, typo
 
-## Conception et modélisation de la base de données
+- Project management
 
-### Dictionnaire des données
+- From the moment features are detailed: models, graphic charter, typo
 
-#### Entité : consumer
+## Database design and modeling
 
-| Attribut | Type | Longueur/précision | Obligatoire | Exemple |
+### Data Dictionary
+
+#### Entity : consumer
+
+| Attribut | Type | Length/precision | Compulsory | Example |
 | --- | --- | --- | --- | --- | 
 | firstname | Texte | 200 | Oui | Alice |
 | lastname | Texte | 200 | Oui | Brown |
@@ -30,26 +37,26 @@ Le projet Dream Team permet de mettre en contact des développeurs et des projet
 | job | Texte | 41 | Non | chapter manager |
 | message | Texte | 2000 | Oui | Bonjour, je souhaiterais plus d'information sur le concept Dream Team. J'ai potentiellement des équipes de développeurs à intégrer dans votre outils. Cordialement, Alice Brown (Chapter Manager) |
 
-#### Entité : team size
+#### Entity : team size
 
-| Attribut | Type | Longueur/précision | Obligatoire | Exemples |
+| Attribut | Type | Length/precision | Compulsory | Example |
 | --- | --- | --- | --- | --- | 
 | number of developers| Texte | 50 | Oui | Less than 200|
 
-#### Entité : company size
+#### Entity : company size
 
-| Attribut | Type | Longueur/précision | Obligatoire | Exemples |
+| Attribut | Type | Length/precision | Example | Example |
 | --- | --- | --- | --- | --- | 
 | company size range| Texte | 50 | Oui | From 1000 to 10000|
 
-### Modèle Conceptuel des Données (MCD)
+### Conceptual Data Model
 ![mcd](https://github.com/user-attachments/assets/59b0960a-51cc-4604-9893-60904445e0b1)
 
 
-### Modèle Logique des Données Relationnel (MLD-R)
+### Relational Data Logical Model
 ![mld](https://github.com/user-attachments/assets/d12b8b3f-e98a-4f1d-9a3f-a1349290b4f2)
 
-### Modèle Physique des Données (MPD)
+### Physical Data Model
 ```sql
 CREATE TABLE t_customers (
     request_number INT GENERATED ALWAYS AS IDENTITY,
@@ -82,7 +89,7 @@ CREATE TABLE t_team_sizes (
 );
 ```
 
-## Implémentation de la base de données
+## Implementation of the database
 
 ### Script DDL de mise en place de la base de données
 ```sql
@@ -119,7 +126,7 @@ CREATE TABLE t_team_sizes (
 );
 ```
 
-### Script DML d'initialisation des données
+### Data Initialization DML Script
 ```sql
 DELETE FROM t_customers;
 
