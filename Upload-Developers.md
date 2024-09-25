@@ -33,9 +33,7 @@ CREATE TABLE developers (
     first_name VARCHAR(50) NOT NULL,                  
     last_name VARCHAR(50) NOT NULL,                   
     unique_identifier VARCHAR(50) NOT NULL UNIQUE,    
-    email VARCHAR(100) NOT NULL UNIQUE,               
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,   
-    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP    
+    email VARCHAR(100) NOT NULL UNIQUE,                   
 );
 ```
 
