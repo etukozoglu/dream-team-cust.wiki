@@ -15,7 +15,7 @@ It is necessary to create a feature that allows customers to upload a csv file c
 ![Capture d’écran 2024-09-25 à 15 34 32](https://github.com/user-attachments/assets/db7b8dcb-f338-4fb7-bb97-37c73e0db5de)
 
 ### Logical model of relational data (MLD)
-![image](https://github.com/user-attachments/assets/cffee8da-efad-422e-ab27-6a9b285f311d)
+![image](https://github.com/user-attachments/assets/f6e0496f-3efa-449d-ba35-853f97ee02ad)
 
 
 
