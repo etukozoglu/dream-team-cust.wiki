@@ -37,12 +37,5 @@ CREATE TABLE developers (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,   
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP    
 );
-
-
-CREATE INDEX idx_developer_unique_identifier ON developers (unique_identifier);
-
-
-CREATE INDEX idx_developer_email ON developers (email);
-
 ```
 
