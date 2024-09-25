@@ -12,7 +12,7 @@ It is necessary to create a feature that allows customers to upload a csv file c
 | **e-mail** | Texte | 100 | Oui | katherine.johnson@example.com |
 
 ### Conceptual Data Model (MCD)
-![image](https://github.com/user-attachments/assets/84219e3f-c599-4d96-a16f-30a760a2ea42)
+![image](https://github.com/user-attachments/assets/aae88fd5-6fef-44f8-817e-39f32bd630b3)
 
 ### Logical model of relational data (MLD)
 ![image](https://github.com/user-attachments/assets/84219e3f-c599-4d96-a16f-30a760a2ea42)
