@@ -14,6 +14,9 @@ It is necessary to create a feature that allows customers to upload a csv file c
 ### Conceptual Data Model (MCD)
 ![image](https://github.com/user-attachments/assets/84219e3f-c599-4d96-a16f-30a760a2ea42)
 
+### Logical model of relational data (MLD)
+![image](https://github.com/user-attachments/assets/84219e3f-c599-4d96-a16f-30a760a2ea42)
+
 
 
 ### Physical Data Model (MPD)
