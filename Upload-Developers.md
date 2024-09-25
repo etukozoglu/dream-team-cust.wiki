@@ -8,20 +8,23 @@ It is necessary to create a feature that allows customers to upload a csv file c
 | --- | --- | --- | --- | --- | 
 | **Firstname** | Texte | 200 | Oui | Katherine |
 | **Lastname** | Texte | 2000 | Oui | Johnson |
-| **unique_identifier** | Texte | 10 | Oui| ID002 |
-| **email** | email | 100 | Oui | katherine.johnson@example.com |
+| **Internal Number** | Texte | 10 | Oui| ID002 |
+| **email** | Texte | 100 | Oui | katherine.johnson@example.com |
 
 ### Conceptual Data Model (MCD)
-![image](https://github.com/user-attachments/assets/3a76cd7a-a898-4c1b-9a46-7116cee5a40d)
+![image](https://github.com/user-attachments/assets/809b5a12-40d7-443a-9d38-6b708e82c399)
 
 
 ### Physical Data Model (MPD)
 ```sql
-CREATE TABLE t_developers (
-    first_name VARCHAR(200) NOT NULL,
-    last_name VARCHAR(200) NOT NULL,
-    unique_identifier VARCHAR(10) UNIQUE NOT NULL,
-    email VARCHAR(100) UNIQUE NOT NULL
+CREATE TABLE t_developers(
+	id_dev INT GENERATED ALWAYS AS IDENTITY,
+	internal_number VARCHAR(20) NOT NULL,
+   	first_name VARCHAR(100) NOT NULL,
+   	last_name VARCHAR(100) NOT NULL,
+   	email VARCHAR(50) NOT NULL,
+   	CONSTRAINT t_developers_pkey PRIMARY KEY (id_dev),
+   	CONSTRAINT t_developers_ukey UNIQUE (internal_number)
 );
 ```
 
