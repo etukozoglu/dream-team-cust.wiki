@@ -17,7 +17,7 @@ It is necessary to create a feature that allows customers to upload a csv file c
 
 ### Physical Data Model (MPD)
 ```sql
-CREATE TABLE developers (
+CREATE TABLE t_developers (
     first_name VARCHAR(200) NOT NULL,
     last_name VARCHAR(200) NOT NULL,
     unique_identifier VARCHAR(10) UNIQUE NOT NULL,
@@ -29,8 +29,8 @@ CREATE TABLE developers (
 ### Database implementation DDL script
 ```sql
 
-CREATE TABLE developers (
-    id SERIAL PRIMARY KEY,                            
+CREATE TABLE t_developers (
+    id_dev INT GENERATED ALWAYS AS IDENTITY,                            
     first_name VARCHAR(50) NOT NULL,                  
     last_name VARCHAR(50) NOT NULL,                   
     unique_identifier VARCHAR(50) NOT NULL UNIQUE,    
