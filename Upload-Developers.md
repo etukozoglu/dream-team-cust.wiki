@@ -30,6 +30,7 @@ CREATE TABLE t_developers(
 
 ### Database implementation DDL script
 ```sql
+DROP TABLE IF EXISTS t_developers;
 
 CREATE TABLE t_developers(
 	id_dev INT GENERATED ALWAYS AS IDENTITY,
