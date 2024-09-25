@@ -7,7 +7,7 @@ It is necessary to create a feature that allows customers to upload a csv file c
 | Attribut | Type | Length/precision | Compulsory | Example |
 | --- | --- | --- | --- | --- | 
 | **Firstname** | Texte | 200 | Oui | Katherine |
-| **Lastname** | Texte | 2000 | Oui | Johnson |
+| **Lastname** | Texte | 200 | Oui | Johnson |
 | **Internal Number** | Texte | 10 | Oui| ID002 |
 | **email** | Texte | 100 | Oui | katherine.johnson@example.com |
 
