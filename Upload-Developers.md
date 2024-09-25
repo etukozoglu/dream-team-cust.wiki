@@ -18,7 +18,6 @@ It is necessary to create a feature that allows customers to upload a csv file c
 ### Physical Data Model (MPD)
 ```sql
 CREATE TABLE t_developers(
-	id_dev INT GENERATED ALWAYS AS IDENTITY,
 	internal_number VARCHAR(20) NOT NULL,
    	first_name VARCHAR(100) NOT NULL,
    	last_name VARCHAR(100) NOT NULL,
