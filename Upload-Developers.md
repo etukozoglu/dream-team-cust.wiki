@@ -9,7 +9,7 @@ It is necessary to create a feature that allows customers to upload a csv file c
 | **First Name** | Texte | 200 | Oui | Katherine |
 | **Last Name** | Texte | 200 | Oui | Johnson |
 | **Internal Number** | Texte | 10 | Oui| ID002 |
-| **email** | Texte | 100 | Oui | katherine.johnson@example.com |
+| **e-mail** | Texte | 100 | Oui | katherine.johnson@example.com |
 
 ### Conceptual Data Model (MCD)
 ![image](https://github.com/user-attachments/assets/84219e3f-c599-4d96-a16f-30a760a2ea42)
