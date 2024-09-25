@@ -27,21 +27,21 @@ CREATE TABLE developers (
 
 ### Database implementation DDL script
 ```sql
--- Création de la table developers
+
 CREATE TABLE developers (
-    id SERIAL PRIMARY KEY,                            -- Clé primaire auto-incrémentée
-    first_name VARCHAR(50) NOT NULL,                  -- Prénom du développeur (Non nul)
-    last_name VARCHAR(50) NOT NULL,                   -- Nom du développeur (Non nul)
-    unique_identifier VARCHAR(50) NOT NULL UNIQUE,    -- Identifiant unique pour chaque développeur (Non nul et Unique)
-    email VARCHAR(100) NOT NULL UNIQUE,               -- Adresse email unique (Non nul et Unique)
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,   -- Date de création du développeur
-    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP    -- Date de mise à jour du développeur
+    id SERIAL PRIMARY KEY,                            
+    first_name VARCHAR(50) NOT NULL,                  
+    last_name VARCHAR(50) NOT NULL,                   
+    unique_identifier VARCHAR(50) NOT NULL UNIQUE,    
+    email VARCHAR(100) NOT NULL UNIQUE,               
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,   
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP    
 );
 
--- Index sur la colonne unique_identifier pour accélérer les recherches
+
 CREATE INDEX idx_developer_unique_identifier ON developers (unique_identifier);
 
--- Index sur la colonne email pour améliorer les performances des requêtes
+
 CREATE INDEX idx_developer_email ON developers (email);
 
 ```
