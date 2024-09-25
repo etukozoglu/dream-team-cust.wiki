@@ -37,4 +37,5 @@ CREATE TABLE developers (
     email VARCHAR(100) NOT NULL UNIQUE,                   
 );
 ```
-
+### Data Initialization DML Script
+The data will be initialized by the CSV file import
