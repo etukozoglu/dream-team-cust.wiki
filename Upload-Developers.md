@@ -12,7 +12,7 @@ It is necessary to create a feature that allows customers to upload a csv file c
 | **email** | email | 100 | Oui | katherine.johnson@example.com |
 
 ### Conceptual Data Model (MCD)
-<img width="204" alt="Capture d’écran 2024-09-25 à 10 29 30" src="https://github.com/user-attachments/assets/b52caa69-232a-4e3e-976b-40a66f2dd289">
+![image](https://github.com/user-attachments/assets/b6dd7c05-f818-4828-a36e-f742548329d8)
 
 ### Physical Data Model (MPD)
 ```sql
