@@ -17,9 +17,9 @@ It is necessary to create a feature that allows customers to upload a csv file c
 ### Physical Data Model (MPD)
 ```sql
 CREATE TABLE developers (
-    first_name VARCHAR(50) NOT NULL,
-    last_name VARCHAR(50) NOT NULL,
-    unique_identifier VARCHAR(50) UNIQUE NOT NULL,
+    first_name VARCHAR(200) NOT NULL,
+    last_name VARCHAR(200) NOT NULL,
+    unique_identifier VARCHAR(10) UNIQUE NOT NULL,
     email VARCHAR(100) UNIQUE NOT NULL
 );
 ```
